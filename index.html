@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ED Construction | Premier Builders in Liverpool & Merseyside</title>
+    <meta name="description" content="Professional construction services in Liverpool. Extensions, renovations, brickwork, and new builds by ED Construction. Reliable local builders.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Archivo', 'sans-serif'],
+                    },
+                    colors: {
+                        ed: {
+                            dark: '#0f172a',    // Slate 900
+                            primary: '#1e3a8a', // Blue 900 (Royal Navy)
+                            brand: '#2563eb',   // Blue 600 (Bright Blue)
+                            accent: '#fbbf24',  // Amber 400 (Safety Yellow)
+                            light: '#f8fafc',   // Slate 50
+                            grey: '#64748b',    // Slate 500
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e3a8a;
+        }
+
+        /* Hero pattern overlay */
+        .hero-overlay {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 58, 138, 0.6));
+        }
+
+        /* Parallax effect utility */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Map grayscale filter */
+        .map-container iframe {
+            filter: grayscale(100%) contrast(1.1) brightness(0.95);
+            transition: filter 0.3s ease;
+        }
+        .map-container iframe:hover {
+            filter: none;
+        }
+
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+        }
+
+        /* Page Routing Styles */
+        .page-section {
+            display: none;
+            min-height: 80vh;
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link.active {
+            color: #2563eb;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2563eb;
+        }
+        
+        /* FAQ Accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 antialiased bg-slate-50 flex flex-col min-h-screen">
+
+    <!-- Top Bar -->
+    <div class="bg-ed-dark text-slate-300 text-xs md:text-sm py-3 hidden md:block border-b border-slate-700">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex space-x-8 font-medium">
+                <span><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>Serving West Derby, L12 & Greater Liverpool</span>
+                <span><i class="fas fa-phone-alt text-ed-accent mr-2"></i>07123 456 789</span>
+                <span><i class="fas fa-envelope text-ed-accent mr-2"></i>info@edconstruction.co.uk</span>
+            </div>
+            <div class="flex space-x-5">
+                <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white sticky top-0 z-50 shadow-lg" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" onclick="route('home')" class="flex items-center group">
+                    <div class="bg-ed-brand text-white w-12 h-12 flex items-center justify-center rounded font-black text-2xl mr-3 group-hover:bg-ed-primary transition duration-300 shadow-lg shadow-blue-500/30">
+                        ED
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-ed-dark leading-none tracking-tight">CONSTRUCTION</h1>
+                        <span class="text-[0.65rem] font-bold text-ed-brand tracking-[0.25em] uppercase block mt-1">Liverpool</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <button onclick="route('home')" class="nav-link active text-slate-700 font-bold hover:text-ed-brand transition uppercase text-xs tracking-widest">Home</button>
+                    <button onclick="route('about')" class="nav-link text-slate-700 font-bold hover:text-ed-brand transition uppercase text-xs tracking-widest">About</button>
+                    <button onclick="route('services')" class="nav-link text-slate-700 font-bold hover:text-ed-brand transition uppercase text-xs tracking-widest">Services</button>
+                    <button onclick="route('projects')" class="nav-link text-slate-700 font-bold hover:text-ed-brand transition uppercase text-xs tracking-widest">Projects</button>
+                    <button onclick="route('process')" class="nav-link text-slate-700 font-bold hover:text-ed-brand transition uppercase text-xs tracking-widest">Process</button>
+                    <button onclick="route('faq')" class="nav-link text-slate-700 font-bold hover:text-ed-brand transition uppercase text-xs tracking-widest">FAQ</button>
+                    <button onclick="route('contact')" class="px-6 py-3 bg-ed-accent text-ed-dark font-extrabold rounded hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/30 transform hover:-translate-y-0.5 uppercase text-xs tracking-widest">
+                        Free Quote
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-ed-dark focus:outline-none p-2">
+                    <i class="fas fa-bars fa-2x"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-2xl z-50">
+            <div class="flex flex-col px-8 py-6 space-y-5 text-lg">
+                <button onclick="route('home'); toggleMobileMenu()" class="text-left text-slate-700 font-bold hover:text-ed-brand border-b border-slate-100 pb-2">Home</button>
+                <button onclick="route('about'); toggleMobileMenu()" class="text-left text-slate-700 font-bold hover:text-ed-brand border-b border-slate-100 pb-2">About Us</button>
+                <button onclick="route('services'); toggleMobileMenu()" class="text-left text-slate-700 font-bold hover:text-ed-brand border-b border-slate-100 pb-2">Services</button>
+                <button onclick="route('projects'); toggleMobileMenu()" class="text-left text-slate-700 font-bold hover:text-ed-brand border-b border-slate-100 pb-2">Projects</button>
+                <button onclick="route('process'); toggleMobileMenu()" class="text-left text-slate-700 font-bold hover:text-ed-brand border-b border-slate-100 pb-2">Our Process</button>
+                <button onclick="route('faq'); toggleMobileMenu()" class="text-left text-slate-700 font-bold hover:text-ed-brand border-b border-slate-100 pb-2">FAQ</button>
+                <button onclick="route('contact'); toggleMobileMenu()" class="text-left text-ed-brand font-black pt-2">GET A QUOTE</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+        
+        <!-- PAGE 1: HOME -->
+        <div id="home" class="page-section active">
+            <!-- Hero Section -->
+            <section class="relative h-[85vh] flex items-center justify-center text-center clip-diagonal bg-ed-dark">
+                <div class="absolute inset-0 z-0">
+                    <!-- Construction Video Background -->
+                    <!-- Added 'poster' for immediate loading display and swapped to a reliable source -->
+                    <video autoplay muted loop playsinline class="w-full h-full object-cover" poster="https://images.unsplash.com/photo-1541976590-713941681591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80">
+                        <source src="https://videos.pexels.com/video-files/2244439/2244439-hd_1920_1080_30fps.mp4" type="video/mp4">
+                        <!-- Fallback image if video fails -->
+                        <img src="https://images.unsplash.com/photo-1541976590-713941681591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Construction Site" class="w-full h-full object-cover">
+                    </video>
+                    <div class="absolute inset-0 hero-overlay"></div>
+                </div>
+
+                <div class="container mx-auto px-6 relative z-10 pt-10">
+                    <div class="border-l-8 border-ed-accent pl-8 text-left max-w-5xl mx-auto md:text-center md:border-l-0 md:pl-0 animate-slide-up">
+                        <span class="inline-block py-2 px-4 rounded bg-ed-brand/90 text-white text-xs font-bold mb-6 uppercase tracking-[0.2em] backdrop-blur-sm">
+                            Premier Builders in Liverpool & Merseyside
+                        </span>
+                        <h2 class="text-5xl md:text-7xl font-black text-white mb-8 leading-tight uppercase drop-shadow-2xl">
+                            Precision Building.<br/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ed-accent to-yellow-200">Enduring Quality.</span>
+                        </h2>
+                        <p class="text-xl md:text-2xl text-slate-200 mb-12 max-w-3xl md:mx-auto font-medium shadow-black drop-shadow-md leading-relaxed">
+                            From concept to completion, ED Construction delivers superior craftsmanship for residential extensions, renovations, and new builds across the North West.
+                        </p>
+                        <div class="flex flex-col sm:flex-row md:justify-center gap-6">
+                            <button onclick="route('contact')" class="px-10 py-5 bg-ed-brand text-white font-bold rounded hover:bg-blue-700 transition shadow-xl shadow-blue-600/40 uppercase tracking-widest text-sm transform hover:-translate-y-1">
+                                Start Your Project
+                            </button>
+                            <button onclick="route('projects')" class="px-10 py-5 bg-white/10 backdrop-blur-md border border-white/50 text-white font-bold rounded hover:bg-white hover:text-ed-dark transition uppercase tracking-widest text-sm transform hover:-translate-y-1">
+                                View Our Portfolio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Strip -->
+            <div class="bg-white -mt-24 relative z-20 container mx-auto px-6 mb-24">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 shadow-2xl rounded-xl overflow-hidden">
+                    <div class="bg-ed-primary p-10 text-white group hover:bg-ed-brand transition duration-500">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6 text-ed-accent group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-certificate text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Master Craftsmanship</h3>
+                        <p class="text-blue-100 leading-relaxed">Our team consists of time-served tradesmen dedicated to the highest standards of British building practices.</p>
+                    </div>
+                    <div class="bg-ed-dark p-10 text-white group hover:bg-slate-800 transition duration-500">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6 text-ed-accent group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-shield-alt text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Fully Insured & Safe</h3>
+                        <p class="text-slate-400 leading-relaxed">We carry comprehensive public liability insurance and strictly adhere to all health and safety regulations on site.</p>
+                    </div>
+                    <div class="bg-ed-primary p-10 text-white group hover:bg-ed-brand transition duration-500">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6 text-ed-accent group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-hand-holding-usd text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Transparent Pricing</h3>
+                        <p class="text-blue-100 leading-relaxed">Detailed, itemized quotes with no hidden costs. We work with you to maximize value within your budget.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Intro -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col lg:flex-row items-center gap-16">
+                        <div class="lg:w-1/2">
+                            <span class="text-ed-brand font-black uppercase tracking-widest mb-2 text-sm block">Welcome to ED Construction</span>
+                            <h2 class="text-4xl md:text-5xl font-black text-ed-dark mb-6 leading-tight">We Don't Just Build Structures,<br>We Build Legacies.</h2>
+                            <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                                Based in West Derby, Liverpool, ED Construction has established a formidable reputation for delivering complex residential projects on time and within budget. We understand that your home is your most valuable asset, which is why we approach every renovation, extension, or new build with meticulous attention to detail.
+                            </p>
+                            <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                                Whether you require a modern open-plan kitchen extension, a loft conversion to add value, or structural alterations, our project management ensures a stress-free experience from the first brick to the final coat of paint.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6 mb-8">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-ed-brand text-xl mr-3"></i>
+                                    <span class="font-bold text-ed-dark">LABC Compliance</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-ed-brand text-xl mr-3"></i>
+                                    <span class="font-bold text-ed-dark">Project Management</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-ed-brand text-xl mr-3"></i>
+                                    <span class="font-bold text-ed-dark">Structural Expertise</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-ed-brand text-xl mr-3"></i>
+                                    <span class="font-bold text-ed-dark">High-End Finish</span>
+                                </div>
+                            </div>
+                            <button onclick="route('about')" class="px-8 py-4 border-2 border-ed-dark text-ed-dark font-bold hover:bg-ed-dark hover:text-white transition uppercase tracking-widest text-sm">
+                                Read Our Story
+                            </button>
+                        </div>
+                        <div class="lg:w-1/2 relative">
+                            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-ed-accent/20 rounded-full blur-2xl z-0"></div>
+                            <img src="https://images.unsplash.com/photo-1590074218884-60c704a29a39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Professional Builder" class="rounded-lg shadow-2xl relative z-10 w-full transform hover:scale-[1.02] transition duration-500">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Testimonials Snippet -->
+            <section class="py-20 bg-slate-50">
+                <div class="container mx-auto px-6 text-center">
+                    <i class="fas fa-quote-left text-4xl text-ed-brand/30 mb-6"></i>
+                    <h2 class="text-3xl font-bold text-ed-dark mb-12">What Our Clients Say</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded shadow border-b-4 border-ed-brand">
+                            <p class="text-slate-600 italic mb-6">"ED Construction transformed our Victorian terrace with a stunning rear extension. The team was polite, tidy, and finished ahead of schedule."</p>
+                            <div class="font-bold text-ed-dark">- Sarah J., West Derby</div>
+                        </div>
+                        <div class="bg-white p-8 rounded shadow border-b-4 border-ed-brand">
+                            <p class="text-slate-600 italic mb-6">"Professional from start to finish. They handled all the building regs and structural calculations. Highly recommended."</p>
+                            <div class="font-bold text-ed-dark">- Mike T., Mossley Hill</div>
+                        </div>
+                        <div class="bg-white p-8 rounded shadow border-b-4 border-ed-brand">
+                            <p class="text-slate-600 italic mb-6">"We had a load-bearing wall removed and a new kitchen fitted. The finish is flawless. Great set of lads."</p>
+                            <div class="font-bold text-ed-dark">- David & Emma, Crosby</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 2: ABOUT -->
+        <div id="about" class="page-section">
+            <div class="bg-ed-dark text-white py-24 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+                <div class="container mx-auto px-6 text-center relative z-10">
+                    <h1 class="text-5xl font-black uppercase mb-6 tracking-tight">About ED Construction</h1>
+                    <div class="w-24 h-1 bg-ed-accent mx-auto mb-6"></div>
+                    <p class="text-slate-300 max-w-2xl mx-auto text-lg">Liverpool's trusted partner for high-quality residential construction and renovation.</p>
+                </div>
+            </div>
+            
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <!-- Intro -->
+                    <div class="flex flex-col lg:flex-row items-start gap-16 mb-24">
+                        <div class="lg:w-1/2 sticky top-24">
+                            <div class="relative">
+                                <div class="absolute -top-6 -left-6 w-32 h-32 bg-ed-accent rounded-tl-[3rem] -z-10"></div>
+                                <img 
+                                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                    alt="Liverpool Construction Team" 
+                                    class="rounded shadow-2xl w-full border-b-8 border-ed-brand"
+                                >
+                                <div class="absolute -bottom-8 -right-8 bg-ed-dark text-white p-8 rounded shadow-xl max-w-xs hidden md:block">
+                                    <div class="text-4xl font-black text-ed-accent mb-1">15+</div>
+                                    <div class="text-sm font-bold uppercase tracking-widest">Years of Experience</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <h2 class="text-3xl md:text-4xl font-black text-ed-dark mb-8">Reliable Builders You Can Trust</h2>
+                            <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                                Based in the heart of Merseyside, ED Construction was founded with a simple mission: to provide reliable, high-quality building services to Liverpool homeowners without the hassle. We believe that construction shouldn't be stressful.
+                            </p>
+                            <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                                We specialize in bridging the gap between design and reality. Our team comprises skilled joiners, bricklayers, plasterers, and structural experts who work in unison to deliver projects that stand the test of time.
+                            </p>
+                            <p class="text-slate-600 mb-10 leading-relaxed text-lg">
+                                From minor repairs in West Derby to major renovations in the city center, we handle it all with the same level of professionalism. We are fully insured, Gas Safe registered, and deeply committed to site safety.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Core Values -->
+                    <div class="mb-24">
+                        <h3 class="text-center text-3xl font-black text-ed-dark mb-12">Our Core Values</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                            <div class="text-center p-8 bg-slate-50 rounded hover:bg-white hover:shadow-xl transition duration-300 border border-slate-100">
+                                <div class="w-20 h-20 bg-ed-brand text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl shadow-lg">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-ed-dark mb-4">Integrity</h4>
+                                <p class="text-slate-600">We operate with total transparency. Our quotes are detailed, our timelines are realistic, and we communicate openly throughout the build.</p>
+                            </div>
+                            <div class="text-center p-8 bg-slate-50 rounded hover:bg-white hover:shadow-xl transition duration-300 border border-slate-100">
+                                <div class="w-20 h-20 bg-ed-brand text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl shadow-lg">
+                                    <i class="fas fa-hard-hat"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-ed-dark mb-4">Safety First</h4>
+                                <p class="text-slate-600">Construction sites can be dangerous. We adhere to strict Health & Safety protocols to protect our team, your family, and your property.</p>
+                            </div>
+                            <div class="text-center p-8 bg-slate-50 rounded hover:bg-white hover:shadow-xl transition duration-300 border border-slate-100">
+                                <div class="w-20 h-20 bg-ed-brand text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl shadow-lg">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-ed-dark mb-4">Quality</h4>
+                                <p class="text-slate-600">We don't cut corners. We use premium materials and proven construction methods to ensure a finish that looks great and lasts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health & Safety Strip -->
+                    <div class="bg-ed-dark text-white p-12 rounded-2xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-64 h-64 bg-ed-primary rounded-full blur-3xl opacity-50 -mr-16 -mt-16"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                            <div class="mb-8 md:mb-0 md:pr-12">
+                                <h3 class="text-2xl font-bold mb-4">Committed to Safety & Compliance</h3>
+                                <p class="text-slate-300 max-w-2xl">We ensure all projects comply with the latest UK Building Regulations. Our sites are managed to ensure minimal disruption and maximum safety for your household.</p>
+                            </div>
+                            <a href="#contact" class="px-8 py-4 bg-ed-accent text-ed-dark font-bold rounded shadow-lg hover:bg-white transition uppercase tracking-widest text-sm whitespace-nowrap">
+                                Request Certifications
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 3: SERVICES -->
+        <div id="services" class="page-section">
+            <!-- Updated Services Page Photo -->
+            <div class="bg-ed-primary text-white py-24 parallax" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="container mx-auto px-6 text-center relative z-10">
+                    <h1 class="text-5xl font-black uppercase mb-6">Our Expertise</h1>
+                    <div class="w-24 h-1 bg-ed-accent mx-auto mb-6"></div>
+                    <p class="text-blue-100 max-w-2xl mx-auto text-lg">Comprehensive building solutions tailored to your specific needs.</p>
+                </div>
+            </div>
+            
+            <section class="py-24 bg-slate-50">
+                <div class="container mx-auto px-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        <!-- Service 1 -->
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-2xl transition duration-500 border-t-8 border-ed-brand group flex flex-col">
+                            <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-ed-brand mb-8 group-hover:bg-ed-brand group-hover:text-white transition duration-300">
+                                <i class="fas fa-home fa-2x"></i>
+                            </div>
+                            <h4 class="text-2xl font-black text-ed-dark mb-4">House Extensions</h4>
+                            <p class="text-slate-600 mb-6 leading-relaxed flex-grow">Add valuable square footage to your home. We manage the entire process from foundations to roof.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-8 border-t border-slate-100 pt-6">
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Single & Double Storey</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Kitchen Extensions</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Wrap-around Extensions</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-2xl transition duration-500 border-t-8 border-ed-brand group flex flex-col">
+                            <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-ed-brand mb-8 group-hover:bg-ed-brand group-hover:text-white transition duration-300">
+                                <i class="fas fa-hammer fa-2x"></i>
+                            </div>
+                            <h4 class="text-2xl font-black text-ed-dark mb-4">Renovations</h4>
+                            <p class="text-slate-600 mb-6 leading-relaxed flex-grow">Full property refurbishments. We strip back to basics and rebuild to modern standards.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-8 border-t border-slate-100 pt-6">
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Full House Rewiring</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Plastering & Decorating</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Flooring Installation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-2xl transition duration-500 border-t-8 border-ed-brand group flex flex-col">
+                            <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-ed-brand mb-8 group-hover:bg-ed-brand group-hover:text-white transition duration-300">
+                                <i class="fas fa-trowel-bricks fa-2x"></i>
+                            </div>
+                            <h4 class="text-2xl font-black text-ed-dark mb-4">Brickwork & Masonry</h4>
+                            <p class="text-slate-600 mb-6 leading-relaxed flex-grow">Expert masonry work that matches your existing property style perfectly.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-8 border-t border-slate-100 pt-6">
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Garden Walls</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Repointing</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Structural Repairs</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-2xl transition duration-500 border-t-8 border-ed-brand group flex flex-col">
+                            <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-ed-brand mb-8 group-hover:bg-ed-brand group-hover:text-white transition duration-300">
+                                <i class="fas fa-kitchen-set fa-2x"></i>
+                            </div>
+                            <h4 class="text-2xl font-black text-ed-dark mb-4">Kitchens & Bathrooms</h4>
+                            <p class="text-slate-600 mb-6 leading-relaxed flex-grow">Installation of high-quality suites. We create functional, beautiful spaces.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-8 border-t border-slate-100 pt-6">
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Bespoke Cabinetry</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Tiling & Grouting</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Wet Rooms</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 5 -->
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-2xl transition duration-500 border-t-8 border-ed-brand group flex flex-col">
+                            <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-ed-brand mb-8 group-hover:bg-ed-brand group-hover:text-white transition duration-300">
+                                <i class="fas fa-ruler-combined fa-2x"></i>
+                            </div>
+                            <h4 class="text-2xl font-black text-ed-dark mb-4">Loft Conversions</h4>
+                            <p class="text-slate-600 mb-6 leading-relaxed flex-grow">Unlock the potential of your attic. A cost-effective way to add bedrooms.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-8 border-t border-slate-100 pt-6">
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Dormer Conversions</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Velux Windows</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Staircase Installation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 6 -->
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-2xl transition duration-500 border-t-8 border-ed-brand group flex flex-col">
+                            <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center text-ed-brand mb-8 group-hover:bg-ed-brand group-hover:text-white transition duration-300">
+                                <i class="fas fa-door-open fa-2x"></i>
+                            </div>
+                            <h4 class="text-2xl font-black text-ed-dark mb-4">Structural Alterations</h4>
+                            <p class="text-slate-600 mb-6 leading-relaxed flex-grow">Safe and calculated removal of load-bearing walls to create open-plan living.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-8 border-t border-slate-100 pt-6">
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> RSJ Steel Beam Install</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Wall Knock-throughs</li>
+                                <li class="flex items-center"><i class="fas fa-check text-ed-brand mr-2"></i> Building Control Liaison</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 4: PROJECTS -->
+        <div id="projects" class="page-section">
+            <div class="bg-slate-900 text-white py-24">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-5xl font-black uppercase mb-6">Our Portfolio</h1>
+                    <div class="w-24 h-1 bg-ed-accent mx-auto mb-6"></div>
+                    <p class="text-slate-400 max-w-2xl mx-auto text-lg">A showcase of craftsmanship across Merseyside.</p>
+                </div>
+            </div>
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <!-- Project Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Project 1 -->
+                        <div class="group relative overflow-hidden h-[400px] rounded-lg shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kitchen" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ed-dark via-ed-dark/50 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition duration-300 w-full">
+                                <span class="bg-ed-brand text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-widest mb-3 inline-block">Renovation</span>
+                                <h4 class="text-white text-2xl font-bold mb-2">Modern Kitchen</h4>
+                                <p class="text-slate-300 text-sm mb-4"><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>West Derby, Liverpool</p>
+                                <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100 line-clamp-2">Complete rip out and installation of a modern, handleless kitchen with quartz worktops and underfloor heating.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="group relative overflow-hidden h-[400px] rounded-lg shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Extension" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ed-dark via-ed-dark/50 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition duration-300 w-full">
+                                <span class="bg-ed-brand text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-widest mb-3 inline-block">Extension</span>
+                                <h4 class="text-white text-2xl font-bold mb-2">Double Storey Extension</h4>
+                                <p class="text-slate-300 text-sm mb-4"><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>Mossley Hill, Liverpool</p>
+                                <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100 line-clamp-2">Added a master bedroom with ensuite and extended the kitchen dining area. Matched brickwork seamlessly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="group relative overflow-hidden h-[400px] rounded-lg shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1593154378877-c91811566432?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brickwork" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ed-dark via-ed-dark/50 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition duration-300 w-full">
+                                <span class="bg-ed-brand text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-widest mb-3 inline-block">Masonry</span>
+                                <h4 class="text-white text-2xl font-bold mb-2">Garden Wall & Paving</h4>
+                                <p class="text-slate-300 text-sm mb-4"><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>Tuebrook, Liverpool</p>
+                                <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100 line-clamp-2">Rebuilt a collapsing boundary wall using reclaimed brick and laid a new Indian sandstone patio.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project 4 -->
+                        <div class="group relative overflow-hidden h-[400px] rounded-lg shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bathroom" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ed-dark via-ed-dark/50 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition duration-300 w-full">
+                                <span class="bg-ed-brand text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-widest mb-3 inline-block">Bathroom</span>
+                                <h4 class="text-white text-2xl font-bold mb-2">Luxury Wetroom</h4>
+                                <p class="text-slate-300 text-sm mb-4"><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>Crosby, Liverpool</p>
+                                <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100 line-clamp-2">Full tanking and tiling to create a waterproof wet room with high-end brass fixtures.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project 5 -->
+                        <div class="group relative overflow-hidden h-[400px] rounded-lg shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ed-dark via-ed-dark/50 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition duration-300 w-full">
+                                <span class="bg-ed-brand text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-widest mb-3 inline-block">Structural</span>
+                                <h4 class="text-white text-2xl font-bold mb-2">Open Plan Living</h4>
+                                <p class="text-slate-300 text-sm mb-4"><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>Old Swan, Liverpool</p>
+                                <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100 line-clamp-2">Removal of two load-bearing walls, installation of steel box frame, and oak flooring throughout.</p>
+                            </div>
+                        </div>
+
+                         <!-- Project 6 -->
+                         <div class="group relative overflow-hidden h-[400px] rounded-lg shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Roofing" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ed-dark via-ed-dark/50 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition duration-300 w-full">
+                                <span class="bg-ed-brand text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-widest mb-3 inline-block">Roofing</span>
+                                <h4 class="text-white text-2xl font-bold mb-2">Full Re-Roof</h4>
+                                <p class="text-slate-300 text-sm mb-4"><i class="fas fa-map-marker-alt text-ed-accent mr-2"></i>Woolton, Liverpool</p>
+                                <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100 line-clamp-2">Complete strip and re-tile using slate grey tiles, new felt, batons, and lead flashing.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 5: PROCESS -->
+        <div id="process" class="page-section">
+            <div class="bg-ed-brand text-white py-24">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-5xl font-black uppercase mb-6">How We Work</h1>
+                    <div class="w-24 h-1 bg-ed-accent mx-auto mb-6"></div>
+                    <p class="text-blue-100 max-w-2xl mx-auto text-lg">A transparent, step-by-step guide to your project.</p>
+                </div>
+            </div>
+            <section class="py-24 bg-slate-50">
+                <div class="container mx-auto px-6 max-w-5xl">
+                    <div class="relative">
+                        <!-- Vertical Line -->
+                        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-slate-300 transform -translate-x-1/2 rounded"></div>
+                        
+                        <!-- Step 1 -->
+                        <div class="flex flex-col md:flex-row items-center mb-20 relative">
+                            <div class="md:w-1/2 md:pr-16 md:text-right mb-6 md:mb-0">
+                                <h3 class="text-3xl font-black text-ed-dark mb-4">1. Consultation & Quote</h3>
+                                <p class="text-slate-600 text-lg leading-relaxed">We visit your property to discuss your vision, assess feasibility, and take measurements. Within 3 days, we provide a detailed, free written estimate with no hidden costs.</p>
+                            </div>
+                            <div class="w-16 h-16 bg-ed-brand text-white rounded-full flex items-center justify-center font-bold z-10 border-8 border-slate-100 text-2xl shadow-xl">1</div>
+                            <div class="md:w-1/2 md:pl-16 hidden md:block"></div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex flex-col md:flex-row items-center mb-20 relative">
+                            <div class="md:w-1/2 md:pr-16 hidden md:block"></div>
+                            <div class="w-16 h-16 bg-ed-brand text-white rounded-full flex items-center justify-center font-bold z-10 border-8 border-slate-100 text-2xl shadow-xl">2</div>
+                            <div class="md:w-1/2 md:pl-16 mb-6 md:mb-0">
+                                <h3 class="text-3xl font-black text-ed-dark mb-4">2. Planning & Design</h3>
+                                <p class="text-slate-600 text-lg leading-relaxed">We can help coordinate with architects and structural engineers to ensure all plans meet Liverpool council building regulations and your specific design requirements.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex flex-col md:flex-row items-center mb-20 relative">
+                            <div class="md:w-1/2 md:pr-16 md:text-right mb-6 md:mb-0">
+                                <h3 class="text-3xl font-black text-ed-dark mb-4">3. Scheduling & Prep</h3>
+                                <p class="text-slate-600 text-lg leading-relaxed">Once the quote is accepted, we schedule a start date. We order materials in advance and prepare the site protection plan to keep your home safe and clean.</p>
+                            </div>
+                            <div class="w-16 h-16 bg-ed-brand text-white rounded-full flex items-center justify-center font-bold z-10 border-8 border-slate-100 text-2xl shadow-xl">3</div>
+                            <div class="md:w-1/2 md:pl-16 hidden md:block"></div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex flex-col md:flex-row items-center mb-20 relative">
+                            <div class="md:w-1/2 md:pr-16 hidden md:block"></div>
+                            <div class="w-16 h-16 bg-ed-brand text-white rounded-full flex items-center justify-center font-bold z-10 border-8 border-slate-100 text-2xl shadow-xl">4</div>
+                            <div class="md:w-1/2 md:pl-16 mb-6 md:mb-0">
+                                <h3 class="text-3xl font-black text-ed-dark mb-4">4. Construction</h3>
+                                <p class="text-slate-600 text-lg leading-relaxed">Our team works efficiently, keeping you updated weekly. We handle all Building Control inspections at key stages (foundations, steelwork, insulation, etc.).</p>
+                            </div>
+                        </div>
+
+                         <!-- Step 5 -->
+                         <div class="flex flex-col md:flex-row items-center mb-20 relative">
+                            <div class="md:w-1/2 md:pr-16 md:text-right mb-6 md:mb-0">
+                                <h3 class="text-3xl font-black text-ed-dark mb-4">5. Snagging & Sign-off</h3>
+                                <p class="text-slate-600 text-lg leading-relaxed">Before we leave, we perform a comprehensive walkthrough with you. Any minor 'snags' are rectified immediately to ensure the finish meets our high standards.</p>
+                            </div>
+                            <div class="w-16 h-16 bg-ed-brand text-white rounded-full flex items-center justify-center font-bold z-10 border-8 border-slate-100 text-2xl shadow-xl">5</div>
+                            <div class="md:w-1/2 md:pl-16 hidden md:block"></div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="flex flex-col md:flex-row items-center relative">
+                            <div class="md:w-1/2 md:pr-16 hidden md:block"></div>
+                            <div class="w-16 h-16 bg-ed-accent text-ed-dark rounded-full flex items-center justify-center font-bold z-10 border-8 border-slate-100 text-2xl shadow-xl">6</div>
+                            <div class="md:w-1/2 md:pl-16 mb-6 md:mb-0">
+                                <h3 class="text-3xl font-black text-ed-dark mb-4">6. Aftercare</h3>
+                                <p class="text-slate-600 text-lg leading-relaxed">We provide all necessary certificates (Gas Safe, Electrical) and offer a workmanship guarantee for your peace of mind.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 6: FAQ -->
+        <div id="faq" class="page-section">
+            <div class="bg-ed-dark text-white py-24">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-5xl font-black uppercase mb-6">FAQ</h1>
+                    <div class="w-24 h-1 bg-ed-accent mx-auto mb-6"></div>
+                    <p class="text-slate-300 max-w-2xl mx-auto text-lg">Answers to common questions about building projects.</p>
+                </div>
+            </div>
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6 max-w-3xl">
+                    <div class="space-y-6">
+                        <!-- FAQ 1 -->
+                        <div class="border border-slate-200 rounded-lg overflow-hidden faq-item cursor-pointer shadow-sm hover:shadow-md transition" onclick="toggleFaq(this)">
+                            <div class="p-8 bg-slate-50 flex justify-between items-center">
+                                <h3 class="font-bold text-xl text-ed-dark">Do you charge for quotes?</h3>
+                                <i class="fas fa-chevron-down text-ed-brand faq-icon"></i>
+                            </div>
+                            <div class="faq-answer bg-white">
+                                <div class="p-8 text-slate-600 border-t border-slate-100 text-lg">
+                                    No, all our quotes are free and come with no obligation. We visit your property, assess the work required, and provide a detailed written estimate usually within 72 hours.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 2 -->
+                        <div class="border border-slate-200 rounded-lg overflow-hidden faq-item cursor-pointer shadow-sm hover:shadow-md transition" onclick="toggleFaq(this)">
+                            <div class="p-8 bg-slate-50 flex justify-between items-center">
+                                <h3 class="font-bold text-xl text-ed-dark">Are you fully insured?</h3>
+                                <i class="fas fa-chevron-down text-ed-brand faq-icon"></i>
+                            </div>
+                            <div class="faq-answer bg-white">
+                                <div class="p-8 text-slate-600 border-t border-slate-100 text-lg">
+                                    Yes, ED Construction holds full Public Liability Insurance (up to £5m). This protects your property and our team whilst work is being carried out. We are happy to show proof of insurance upon request.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="border border-slate-200 rounded-lg overflow-hidden faq-item cursor-pointer shadow-sm hover:shadow-md transition" onclick="toggleFaq(this)">
+                            <div class="p-8 bg-slate-50 flex justify-between items-center">
+                                <h3 class="font-bold text-xl text-ed-dark">How do payments work?</h3>
+                                <i class="fas fa-chevron-down text-ed-brand faq-icon"></i>
+                            </div>
+                            <div class="faq-answer bg-white">
+                                <div class="p-8 text-slate-600 border-t border-slate-100 text-lg">
+                                    We typically operate on a stage-payment basis. This means you pay in installments as specific milestones are reached (e.g., foundations poured, roof on, first fix). This protects both parties and ensures you are happy with progress before paying the next installment.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="border border-slate-200 rounded-lg overflow-hidden faq-item cursor-pointer shadow-sm hover:shadow-md transition" onclick="toggleFaq(this)">
+                            <div class="p-8 bg-slate-50 flex justify-between items-center">
+                                <h3 class="font-bold text-xl text-ed-dark">Do you handle Planning Permission?</h3>
+                                <i class="fas fa-chevron-down text-ed-brand faq-icon"></i>
+                            </div>
+                            <div class="faq-answer bg-white">
+                                <div class="p-8 text-slate-600 border-t border-slate-100 text-lg">
+                                    While we don't grant permission ourselves, we can guide you through the process and work with architects to ensure designs meet local council requirements. Many small extensions fall under 'Permitted Development' rights, which we can advise on.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div class="border border-slate-200 rounded-lg overflow-hidden faq-item cursor-pointer shadow-sm hover:shadow-md transition" onclick="toggleFaq(this)">
+                            <div class="p-8 bg-slate-50 flex justify-between items-center">
+                                <h3 class="font-bold text-xl text-ed-dark">How long will my extension take?</h3>
+                                <i class="fas fa-chevron-down text-ed-brand faq-icon"></i>
+                            </div>
+                            <div class="faq-answer bg-white">
+                                <div class="p-8 text-slate-600 border-t border-slate-100 text-lg">
+                                    Every project is different. A typical single-storey rear extension takes between 8-12 weeks, depending on complexity and weather. We provide a projected timeline with every quote.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 7: CONTACT -->
+        <div id="contact" class="page-section">
+            <div class="bg-ed-accent text-ed-dark py-24">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-5xl font-black uppercase mb-6">Contact Us</h1>
+                    <p class="font-bold max-w-2xl mx-auto text-xl">Ready to start your project? Get in touch today.</p>
+                </div>
+            </div>
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col lg:flex-row gap-16">
+                        <!-- Contact Form -->
+                        <div class="lg:w-3/5 bg-slate-50 p-10 md:p-12 rounded-2xl shadow-lg border border-slate-200">
+                            <h3 class="text-3xl font-black text-ed-dark mb-8">Send Us a Message</h3>
+                            <form onsubmit="event.preventDefault(); alert('Thanks! ED Construction will be in touch shortly.');" class="space-y-8">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-500 uppercase mb-3">Name</label>
+                                        <input type="text" required class="w-full px-5 py-4 rounded-lg border border-slate-300 focus:border-ed-brand focus:ring-4 focus:ring-ed-brand/10 outline-none transition bg-white text-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-500 uppercase mb-3">Phone</label>
+                                        <input type="tel" required class="w-full px-5 py-4 rounded-lg border border-slate-300 focus:border-ed-brand focus:ring-4 focus:ring-ed-brand/10 outline-none transition bg-white text-lg">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-500 uppercase mb-3">Postcode</label>
+                                    <input type="text" class="w-full px-5 py-4 rounded-lg border border-slate-300 focus:border-ed-brand focus:ring-4 focus:ring-ed-brand/10 outline-none transition bg-white text-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-500 uppercase mb-3">Project Details</label>
+                                    <textarea rows="5" class="w-full px-5 py-4 rounded-lg border border-slate-300 focus:border-ed-brand focus:ring-4 focus:ring-ed-brand/10 outline-none transition bg-white text-lg" placeholder="Tell us about your project..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-5 bg-ed-dark text-white font-bold rounded-lg hover:bg-ed-brand transition shadow-xl uppercase tracking-widest text-sm transform hover:-translate-y-1">
+                                    Request Free Quote
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Info & Map -->
+                        <div class="lg:w-2/5 flex flex-col">
+                            <div class="mb-10">
+                                <h3 class="text-3xl font-black text-ed-dark mb-8">Contact Information</h3>
+                                <div class="space-y-8">
+                                    <div class="flex items-start group">
+                                        <div class="w-14 h-14 bg-ed-brand text-white rounded-lg flex items-center justify-center mr-6 flex-shrink-0 shadow-lg shadow-blue-500/30 group-hover:bg-ed-dark transition">
+                                            <i class="fas fa-map-marker-alt fa-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800 uppercase text-sm mb-2">Location</h4>
+                                            <p class="text-slate-600 text-lg">West Derby / Tuebrook Area<br>Liverpool, Merseyside, UK</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start group">
+                                        <div class="w-14 h-14 bg-ed-brand text-white rounded-lg flex items-center justify-center mr-6 flex-shrink-0 shadow-lg shadow-blue-500/30 group-hover:bg-ed-dark transition">
+                                            <i class="fas fa-phone-alt fa-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800 uppercase text-sm mb-2">Phone</h4>
+                                            <p class="text-slate-600 font-bold text-lg">07123 456 789</p>
+                                            <p class="text-slate-500 text-sm">Mon - Fri: 8am - 6pm</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start group">
+                                        <div class="w-14 h-14 bg-ed-brand text-white rounded-lg flex items-center justify-center mr-6 flex-shrink-0 shadow-lg shadow-blue-500/30 group-hover:bg-ed-dark transition">
+                                            <i class="fas fa-envelope fa-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800 uppercase text-sm mb-2">Email</h4>
+                                            <p class="text-slate-600 text-lg">enquiries@edconstruction.co.uk</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Embedded Map -->
+                            <div class="bg-slate-200 rounded-2xl overflow-hidden shadow-xl flex-grow map-container min-h-[350px] border-4 border-white">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9508.432646671043!2d-2.925!3d53.431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487b21f1d487aae3%3A0xcddfe587db201c75!2sED%20Construction!5e0!3m2!1sen!2suk!4v1689623838423!5m2!1sen!2suk" 
+                                    width="100%" 
+                                    height="100%" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ed-dark text-slate-400 py-16 border-t border-slate-800 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-ed-brand text-white w-10 h-10 flex items-center justify-center rounded font-black text-xl mr-3">ED</div>
+                        <span class="text-white font-bold text-xl">CONSTRUCTION</span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">Premier residential construction services across Liverpool and Merseyside. Building trust through quality craftsmanship.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase mb-6">Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" onclick="route('services')" class="hover:text-ed-brand transition">Extensions</a></li>
+                        <li><a href="#" onclick="route('services')" class="hover:text-ed-brand transition">Renovations</a></li>
+                        <li><a href="#" onclick="route('services')" class="hover:text-ed-brand transition">Loft Conversions</a></li>
+                        <li><a href="#" onclick="route('services')" class="hover:text-ed-brand transition">Kitchens & Bathrooms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" onclick="route('about')" class="hover:text-ed-brand transition">About Us</a></li>
+                        <li><a href="#" onclick="route('projects')" class="hover:text-ed-brand transition">Portfolio</a></li>
+                        <li><a href="#" onclick="route('faq')" class="hover:text-ed-brand transition">FAQ</a></li>
+                        <li><a href="#" onclick="route('contact')" class="hover:text-ed-brand transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><i class="fas fa-phone mr-2 text-ed-accent"></i> 07123 456 789</li>
+                        <li><i class="fas fa-envelope mr-2 text-ed-accent"></i> info@edconstruction.co.uk</li>
+                        <li><i class="fas fa-map-marker-alt mr-2 text-ed-accent"></i> West Derby, Liverpool</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <div class="mb-4 md:mb-0">
+                    &copy; 2023 ED Construction. All Rights Reserved.
+                </div>
+                <div class="space-x-6">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Router function to switch 'pages'
+        function route(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Update nav active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if(link.getAttribute('onclick').includes(`'${pageId}'`)) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Mobile Menu Toggle
+        const menu = document.getElementById('mobile-menu');
+        
+        function toggleMobileMenu() {
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
